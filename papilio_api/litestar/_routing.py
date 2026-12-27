@@ -1,12 +1,15 @@
-from collections.abc import Sequence
+from collections.abc import Awaitable, Callable, Sequence
 from typing import ClassVar
 
+from litestar.connection import ASGIConnection
+from litestar.datastructures import State
 from litestar.handlers import BaseRouteHandler, HTTPRouteHandler
 from litestar.openapi.datastructures import ResponseSpec
 from litestar.types import ControllerRouterHandler
 
 from papilio_api.ratelimit._decorator import Limit
 
+from ..auth import AuthStore, protection
 from ..errors import ErrorHandlers, FailureStatus
 from ..errors._mapping import mappings, statuses
 from ..responses import Failure
@@ -15,7 +18,21 @@ from ._native import Router as NativeRouter
 from .errors._mapping import translate
 
 
+def _guard(verify: Callable[..., Awaitable[object]]):
+    async def guard(
+        connection: ASGIConnection[BaseRouteHandler, object, object, State],
+        handler: BaseRouteHandler,
+    ) -> None:
+        connection.scope["user"] = await verify(connection)
+
+    return guard
+
+
 class Controller(NativeController):
+    auth_store: ClassVar[AuthStore | None] = None
+    auth: ClassVar[bool] = False
+    scope: ClassVar[str] = ""
+    perms: ClassVar[object] = None
     limits: ClassVar[Sequence[Limit]] = ()
 
     error_handlers: ClassVar[ErrorHandlers] = {}
@@ -26,6 +43,14 @@ class Controller(NativeController):
         for route in routes:
             if not isinstance(route, HTTPRouteHandler):
                 continue
+            verify = protection(
+                self.auth_store,
+                self.auth or route.opt.get("auth", False),
+                (self.scope, self.perms),
+                (route.opt.get("scope", self.scope), route.opt.get("perms")),
+            )
+            if verify:
+                route.guards = [_guard(verify), *(route.guards or [])]  # pyright: ignore[reportUnknownMemberType]
             local = route.opt.get("error_handlers", {})
             handlers = mappings(self.error_handlers, local)
             failures = (*self.failures, *route.opt.get("failures", ()))
