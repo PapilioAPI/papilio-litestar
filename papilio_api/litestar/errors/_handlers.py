@@ -16,7 +16,7 @@ _Handler = (
 )
 
 
-def _handle_problem(_request: _Request, error: _HTTPError) -> Response[Error]:
+def handle_problem(_request: _Request, error: _HTTPError) -> Response[Error]:
     problem = error.to_problem()
     return Response(
         problem,
@@ -41,7 +41,7 @@ def _handle_validation(_request: _Request, error: ValidationException) -> Respon
 
 def problem_handlers(*, validation: bool = False) -> dict[int | type[Exception], _Handler]:
     """Return Litestar exception handlers for Papilio errors and optional validation."""
-    handlers: dict[int | type[Exception], _Handler] = {HTTPError: _handle_problem}
+    handlers: dict[int | type[Exception], _Handler] = {HTTPError: handle_problem}
     if validation:
         handlers[ValidationException] = _handle_validation
     return handlers
