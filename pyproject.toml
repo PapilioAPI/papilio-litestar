@@ -7,40 +7,59 @@ name = "papilio-litestar"
 version = "0.1.0.dev0"
 description = "Controllers, responses, error handling and request policies for Litestar"
 readme = "README.md"
-requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
-dependencies = []
+requires-python = ">=3.11"
+dependencies = ["litestar>=2.25,<3", "papilio-http[msgspec]==0.1.0.dev0", "papilio-auth==0.1.0.dev0"]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
 
 [project.urls]
 Source = "https://github.com/PapilioAPI/papilio-litestar"
+Documentation = "https://github.com/PapilioAPI/papilio-litestar/tree/main/docs"
 Issues = "https://github.com/PapilioAPI/papilio-litestar/issues"
 
+[project.optional-dependencies]
+dishka = ["dishka>=1.10.1,<2"]
+cursor = ["papilio-http[cursor]==0.1.0.dev0"]
+rate-limit = ["papilio-http[rate-limit]==0.1.0.dev0"]
+rate-limit-redis = ["papilio-http[rate-limit-redis]==0.1.0.dev0"]
+search = ["papilio-http[search]==0.1.0.dev0"]
+files = ["papilio-http[files]==0.1.0.dev0"]
+cli = ["litestar[cli]>=2.25,<3"]
+telemetry = ["litestar[opentelemetry]>=2.25,<3"]
+
 [dependency-groups]
-test = ["pytest>=9,<10"]
-dev = [
-    { include-group = "test" },
-    "pyright>=1.1.390,<2",
-    "ruff>=0.15,<1",
-]
+test = ["papilio-litestar[files,cli,cursor,dishka,rate-limit-redis,search]", "pytest>=9,<10", "httpx>=0.29,<1", "anyio>=4,<5"]
+dev = ["ruff>=0.15,<1", "pyright>=1.1.390,<2"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/papilio_litestar"]
+packages = ["papilio_litestar"]
 
 [tool.hatch.build.targets.sdist]
-only-include = ["src", "tests", "assets", "LICENSE", "README.md", "README.fa.md", "pyproject.toml"]
+only-include = ["papilio_litestar", "tests", "docs", "assets", "benchmarks", "scripts", "typings", "CHANGELOG.md", "LICENSE", "README.md", "README.fa.md", "SECURITY.md", "CONTRIBUTING.md", "ARCHITECTURE.md", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--import-mode=importlib --strict-markers"
+addopts = "--import-mode=importlib"
 
 [tool.ruff]
 target-version = "py311"
+line-length = 100
 
 [tool.ruff.lint]
-select = ["E", "F", "I"]
+select = ["E", "F", "I", "TID251"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"typing.Any" = { msg = "Use the native type or a typed adapter contract." }
+"typing_extensions.Any" = { msg = "Use the native type or a typed adapter contract." }
 
 [tool.pyright]
-include = ["src", "tests"]
+include = ["papilio_litestar", "tests"]
 pythonVersion = "3.11"
 typeCheckingMode = "strict"
