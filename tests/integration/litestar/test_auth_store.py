@@ -4,8 +4,7 @@ import pytest
 from litestar.connection import ASGIConnection
 from litestar.datastructures import State
 from litestar.handlers import BaseRouteHandler
-from papilio_auth import Perm
-from papilio_http.auth import AuthStore
+from papilio_http.auth import AuthStore, Perm
 
 from papilio_litestar import Controller, Litestar, error_handlers, get
 from papilio_litestar.testing import AsyncTestClient

@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
-dependencies = ["litestar>=2.25,<3", "papilio-http[msgspec]==0.1.0.dev0", "papilio-auth==0.1.0.dev0"]
+dependencies = ["litestar>=2.25,<3", "papilio-http[msgspec]==0.1.0.dev0"]
 classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",

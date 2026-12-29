@@ -5,7 +5,7 @@ from dishka import AsyncContainer
 from litestar.connection import ASGIConnection
 from litestar.datastructures import State
 from litestar.handlers import BaseRouteHandler
-from papilio_auth import Authorizer, Verifier, require_mask
+from papilio_http.auth import Authorizer, Verifier, require_mask
 from papilio_http.errors import UnauthorizedError
 
 _User = TypeVar("_User")

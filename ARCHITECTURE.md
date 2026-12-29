@@ -16,7 +16,6 @@ The package groups its public code under `conditional`, `errors`, `files`, `inpu
 
 ```mermaid
 graph LR
-    papilio-litestar --> papilio-auth
     papilio-litestar --> papilio-http
 
 ```
