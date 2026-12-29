@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "papilio-litestar"
-version = "0.1.0"
+version = "0.0.1"
 description = "Controllers, responses, error handling and request policies for Litestar"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
-dependencies = ["litestar>=2.25,<3", "papilio-http[msgspec]==0.1.0"]
+dependencies = ["litestar>=2.25,<3", "papilio-http[msgspec]==0.0.1"]
 classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -26,11 +26,11 @@ Issues = "https://github.com/PapilioAPI/papilio-litestar/issues"
 
 [project.optional-dependencies]
 dishka = ["dishka>=1.10.1,<2"]
-cursor = ["papilio-http[cursor]==0.1.0"]
-rate-limit = ["papilio-http[rate-limit]==0.1.0"]
-rate-limit-redis = ["papilio-http[rate-limit-redis]==0.1.0"]
-search = ["papilio-http[search]==0.1.0"]
-files = ["papilio-http[files]==0.1.0"]
+cursor = ["papilio-http[cursor]==0.0.1"]
+rate-limit = ["papilio-http[rate-limit]==0.0.1"]
+rate-limit-redis = ["papilio-http[rate-limit-redis]==0.0.1"]
+search = ["papilio-http[search]==0.0.1"]
+files = ["papilio-http[files]==0.0.1"]
 cli = ["litestar[cli]>=2.25,<3"]
 telemetry = ["litestar[opentelemetry]>=2.25,<3"]
 
