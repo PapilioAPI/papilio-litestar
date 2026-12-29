@@ -48,8 +48,10 @@ async def test_authentication_and_permission_guards_use_litestar_hooks() -> None
 
 
 @pytest.mark.anyio
-async def test_request_scoped_service_guard() -> None:
+@pytest.mark.parametrize("contract", [False, True])
+async def test_request_scoped_service_guard(contract: bool) -> None:
     from dishka import Provider, Scope, make_async_container
+    from papilio_http.auth import Verifier
     from papilio_http.errors import ForbiddenError
 
     from papilio_litestar import error_handlers
@@ -60,23 +62,28 @@ async def test_request_scoped_service_guard() -> None:
             return token
 
     class Policy:
-        async def authorize(self, user: str, key: str, mask: int) -> None:
+        async def authorize(self, user: object, key: str, mask: int) -> None:
             if (user, key, mask) != ("reader", "reports", 1):
                 raise ForbiddenError()
 
-    require = authorize(authenticate(Tokens), Policy)
+    identity = authenticate() if contract else authenticate(Tokens)
+    require = authorize(identity, Policy)
 
     @get("/reports", guards=[require("reports", 1)])
     async def reports(request: Request[str, None, State]) -> str:
         return request.user
 
     provider = Provider(scope=Scope.REQUEST)
-    provider.provide(Tokens)
+    if contract:
+        provider.provide(Tokens, provides=Verifier)
+    else:
+        provider.provide(Tokens)
     provider.provide(Policy)
     container = make_async_container(provider)
     app = Litestar(route_handlers=[reports], exception_handlers=error_handlers())
     setup_dishka(container, app)
     async with AsyncTestClient(app=app) as client:
+        assert (await client.get("/reports")).status_code == 401
         for token, status in [("reader", 200), ("guest", 403)]:
             response = await client.get("/reports", headers={"Authorization": f"Bearer {token}"})
             assert response.status_code == status
