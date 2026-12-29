@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio Litestar">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio Litestar">
   </picture>
   <h1>Papilio Litestar</h1>
 </div>
@@ -12,12 +12,14 @@
 
 متدهای کنترلر را روی روتر Litestar ثبت کنید. قرارداد پاسخ در Papilio HTTP قرار دارد و تشخیص هویت را برنامه تعیین می‌کند.
 
-## نصب از سورس
+کلاس‌های `AuthStore`، `Perm`، `Verifier` و `Authorizer` را از [`papilio_http.auth`](https://github.com/PapilioAPI/papilio-http/blob/main/docs/auth.md) بگیرید. برنامهٔ شما هویت و قواعد دسترسی را تعیین می‌کند.
 
-نسخهٔ توسعه • پایتون >=3.11. در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
+## نصب از کد محلی
+
+پایتون >=3.11 · دستور را از ریشهٔ مخزن در یک محیط مجازی اجرا کنید.
 
 ```sh
-python -m pip install "papilio-auth @ git+https://github.com/PapilioAPI/papilio-auth.git@main" "papilio-http @ git+https://github.com/PapilioAPI/papilio-http.git@main" .
+python -m pip install "papilio-http @ git+https://github.com/PapilioAPI/papilio-http.git@main" .
 ```
 
 وابستگی‌های خانواده از شاخهٔ اصلی دریافت می‌شوند. برای نصب تکرارپذیر، شناسهٔ کامیت را جایگزین `main` کنید.
@@ -41,7 +43,11 @@ app = Litestar(route_handlers=[books])
 نمونهٔ نصب
 
 ```sh
-python -m pip install "papilio-auth @ git+https://github.com/PapilioAPI/papilio-auth.git@main" "papilio-http @ git+https://github.com/PapilioAPI/papilio-http.git@main" ".[dishka]"
+python -m pip install "papilio-http @ git+https://github.com/PapilioAPI/papilio-http.git@main" ".[dishka]"
 ```
+
+## بسته‌های مرتبط
+
+[`papilio-http`](https://github.com/PapilioAPI/papilio-http) · [`papilio-fastapi`](https://github.com/PapilioAPI/papilio-fastapi) · [همهٔ بسته‌های Papilio](https://github.com/PapilioAPI/papilio/blob/main/README.fa.md#ابزارهای-اکوسیستم)
 
 [راهنمای استفاده و تنظیمات](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-litestar/issues)
